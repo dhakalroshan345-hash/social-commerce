@@ -57,3 +57,46 @@ test("preserves provider rate-limit status for explicit handling", async () => {
 		globalThis.fetch = originalFetch;
 	}
 });
+
+test("normalizes Groq GPT-OSS tool calls and disables reasoning replay", async () => {
+	const originalFetch = globalThis.fetch;
+	let requestBody;
+	globalThis.fetch = async (_url, options) => {
+		requestBody = JSON.parse(options.body);
+		return new Response(
+			JSON.stringify({
+				choices: [{
+					message: {
+						content: "",
+						tool_calls: [{
+							id: "call_search",
+							type: "function",
+							function: { name: "search_products", arguments: { query: "gaming" } },
+						}],
+					},
+				}],
+			}),
+			{ status: 200, headers: { "Content-Type": "application/json" } },
+		);
+	};
+
+	try {
+		const result = await requestAICompletion(
+			{
+				name: "Groq",
+				endpoint: "https://provider.test",
+				model: "openai/gpt-oss-120b",
+				apiKey: "test",
+			},
+			[{ role: "assistant", content: "", reasoning_content: "private" }, { role: "user", content: "Find gaming gear" }],
+			{ tools: [{ type: "function", function: { name: "search_products" } }] },
+		);
+		assert.equal(requestBody.include_reasoning, false);
+		assert.equal(requestBody.parallel_tool_calls, false);
+		assert.equal(requestBody.tool_choice, "auto");
+		assert.equal(requestBody.messages[0].reasoning_content, undefined);
+		assert.equal(result.toolCalls[0].function.arguments, '{"query":"gaming"}');
+	} finally {
+		globalThis.fetch = originalFetch;
+	}
+});

@@ -329,7 +329,7 @@ export const createProduct = async (req, res) => {
 		const { imageData, ...productData } = value;
 		if (imageData) {
 			const uploaded = await cloudinary.uploader.upload(imageData, {
-				folder: "twitter-clone/products",
+				folder: "minglecart/products",
 				resource_type: "image",
 			});
 			productData.imageUrl = uploaded.secure_url;
@@ -358,7 +358,7 @@ export const updateProduct = async (req, res) => {
 		const { imageData, ...productData } = value;
 		if (imageData) {
 			const uploaded = await cloudinary.uploader.upload(imageData, {
-				folder: "twitter-clone/products",
+				folder: "minglecart/products",
 				resource_type: "image",
 			});
 			productData.imageUrl = uploaded.secure_url;

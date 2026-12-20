@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 import { PRODUCT_CATEGORIES } from "../lib/utils/productCategories.js";
 
@@ -54,6 +55,11 @@ const productSchema = new mongoose.Schema(
 			default: "",
 			maxLength: 2048,
 		},
+		embedding: {
+			type: [Number],
+			default: undefined,
+			select: false,
+		},
 		status: {
 			type: String,
 			enum: ["active", "archived"],
@@ -66,6 +72,7 @@ const productSchema = new mongoose.Schema(
 productSchema.index({ status: 1, createdAt: -1, _id: -1 });
 productSchema.index({ status: 1, category: 1, createdAt: -1, _id: -1 });
 productSchema.index({ store: 1, status: 1, createdAt: -1, _id: -1 });
+
 productSchema.index(
 	{ name: "text", description: "text", category: "text" },
 	{ weights: { name: 5, category: 3, description: 1 } }
