@@ -14,4 +14,3 @@
 | Test planning and execution | 5 days | 21-25 Jan 2027 | Stable application | Testing evidence complete |
 | Final report and repository cleanup | 4 days | 26-29 Jan 2027 | Testing and documentation | Final submission |
 
-The schedule is suitable for import into a Gantt chart tool as activities with dependency IDs. It is a proposed academic schedule, not evidence of actual elapsed dates.

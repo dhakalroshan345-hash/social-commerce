@@ -97,22 +97,3 @@ requirements/
 design/
 testing/
 project-management/
-reports/
-```
-
-## GitHub Workflow
-
-1. Create a feature branch:
-   `git switch -c feat/minglecart-update`
-2. Review changes:
-   `git diff`
-3. Commit with a meaningful message:
-   `git add <files>`
-   `git commit -m "fix: resolve Groq tool calling error"`
-4. Push:
-   `git push -u origin feat/minglecart-update`
-5. Open a pull request on GitHub.
-6. Complete a review and merge only after checks and approval.
-
-Do not claim that commits or a pull request exist until they have been created in the repository.
-
